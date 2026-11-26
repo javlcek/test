@@ -1,17 +1,15 @@
 package accounts.services;
 
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class AccountNumberGenerator {
 
     private static final int[] WEIGHTS = {6, 3, 7, 9, 10, 5, 8, 4, 2, 1};
 
-    private static final int ACCOUNT_NUMBER_LENGTH = 10;
-
     private final String bankCode;
-
+    private final Random random = new Random();
     private final Set<String> issuedNumbers = new HashSet<>();
 
     public AccountNumberGenerator(String bankCode) {
@@ -20,7 +18,6 @@ public class AccountNumberGenerator {
 
     public String generate() {
         String number;
-
         do {
             number = generateBaseNumber();
         } while (!issuedNumbers.add(number));
@@ -29,29 +26,27 @@ public class AccountNumberGenerator {
     }
 
     private String generateBaseNumber() {
-        var random = ThreadLocalRandom.current();
-
         while (true) {
-            var digits = new int[ACCOUNT_NUMBER_LENGTH];
-            var sum = 0;
+            int[] digits = new int[10];
+            int sum = 0;
 
-            for (var i = 0; i < ACCOUNT_NUMBER_LENGTH - 1; i++) {
+            for (int i = 0; i < 9; i++) {
                 digits[i] = (i == 0) ? 1 + random.nextInt(9) : random.nextInt(10);
                 sum += digits[i] * WEIGHTS[i];
             }
 
-            var checkDigit = (11 - sum % 11) % 11;
+            int checkDigit = (11 - sum % 11) % 11;
             if (checkDigit == 10) {
                 continue;
             }
-            digits[ACCOUNT_NUMBER_LENGTH - 1] = checkDigit;
+            digits[9] = checkDigit;
 
-            var builder = new StringBuilder(ACCOUNT_NUMBER_LENGTH);
-            for (var digit : digits) {
-                builder.append(digit);
+            StringBuilder sb = new StringBuilder();
+            for (int d : digits) {
+                sb.append(d);
             }
 
-            return builder.toString();
+            return sb.toString();
         }
     }
 
@@ -59,11 +54,9 @@ public class AccountNumberGenerator {
         if (!number.matches("\\d{2,10}")) {
             return false;
         }
-
-        var padded = "0".repeat(ACCOUNT_NUMBER_LENGTH - number.length()) + number;
-        var sum = 0;
-
-        for (var i = 0; i < ACCOUNT_NUMBER_LENGTH; i++) {
+        String padded = String.format("%10s", number).replace(' ', '0');
+        int sum = 0;
+        for (int i = 0; i < 10; i++) {
             sum += (padded.charAt(i) - '0') * WEIGHTS[i];
         }
 

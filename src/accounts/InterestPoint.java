@@ -1,7 +1,5 @@
 package accounts;
 
 public interface InterestPoint {
-
-    void calculateInterest();
-
+    public void calculateInterest();
 }

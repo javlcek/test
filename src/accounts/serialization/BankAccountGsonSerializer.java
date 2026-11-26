@@ -3,25 +3,35 @@ package accounts.serialization;
 import accounts.BankAccount;
 import com.google.gson.Gson;
 
+import java.util.LinkedList;
 import java.util.List;
 
 public class BankAccountGsonSerializer implements BankAccountSerializer {
 
-    private final Gson gson = new Gson();
+    Gson gson = new Gson();
 
-    private final BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
+    BankAccountSerializeFactory bankAccountSerializeFactory;
 
-    @Override
-    public String serialize(BankAccount bankAccount) {
-        return gson.toJson(bankAccountSerializeFactory.createBankAccountSerialize(bankAccount));
+    public BankAccountGsonSerializer(BankAccountSerializeFactory bankAccountSerializeFactory) {
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
     }
 
-    @Override
     public String serializeAll(List<BankAccount> bankAccounts) {
-        var serialized = bankAccounts.stream()
-                .map(bankAccountSerializeFactory::createBankAccountSerialize)
-                .toList();
+        List<BankAccountSerialize> bankAccountSerialize = new LinkedList<>();
 
-        return gson.toJson(serialized);
+        for (BankAccount bankAccount : bankAccounts) {
+            bankAccountSerialize.add(
+                    bankAccountSerializeFactory.createBankAccountSerialize(bankAccount)
+            );
+        }
+
+        return gson.toJson(bankAccountSerialize);
+    }
+
+    public String serialize(BankAccount bankAccount) {
+        BankAccountSerialize bankAccountSerialize =
+                bankAccountSerializeFactory.createBankAccountSerialize(bankAccount);
+
+        return gson.toJson(bankAccountSerialize);
     }
 }

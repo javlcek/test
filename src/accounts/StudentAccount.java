@@ -1,13 +1,14 @@
 package accounts;
 
+import currency.Currency;
 import person.AccountOwner;
 
-public class StudentAccount extends BankAccount {
+public class StudentAccount extends BankAccount{
 
-    private final String schoolName;
+    private String schoolName;
 
-    public StudentAccount(AccountOwner accountOwner, double balance, String schoolName) {
-        super(accountOwner, balance);
+    public StudentAccount(AccountOwner accountOwner, double balance, String schoolName, Currency currency) {
+        super(accountOwner, balance, currency);
 
         this.schoolName = schoolName;
     }

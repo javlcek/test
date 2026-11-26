@@ -5,7 +5,11 @@ import accounts.BankAccount;
 public class BankAccountSerializeFactory {
 
     public BankAccountSerialize createBankAccountSerialize(BankAccount bankAccount) {
-        return new BankAccountSerialize(bankAccount.getAccountNumber());
-    }
+        BankAccountSerialize bankAccountSerialize = new BankAccountSerialize();
 
+        bankAccountSerialize.accountNumber = bankAccount.getAccountNumber();
+        bankAccountSerialize.currency = bankAccount.getCurrency();
+
+        return bankAccountSerialize;
+    }
 }

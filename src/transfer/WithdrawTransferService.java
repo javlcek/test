@@ -25,10 +25,11 @@ public class WithdrawTransferService {
     }
 
     private int getWithDrawLimit(BankAccount account) {
-        return switch (account) {
-            case StudentAccount student -> -5000;
-            default -> 0;
-        };
+        if (account instanceof StudentAccount) {
+            return -5000;
+        }
+
+        return 0;
     }
 
 }

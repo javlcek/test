@@ -1,42 +1,47 @@
 package accounts.services;
 
-import accounts.BankAccount;
+import accounts.*;
 import accounts.factories.BankAccountFactory;
+import currency.Currency;
 import person.AccountOwner;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class BankAccountService {
+public class BankAccountService implements IBankAccountService {
 
-    private final BankAccountFactory bankAccountFactory = new BankAccountFactory();
+    List<BankAccount> bankAccounts = new ArrayList<>();
 
-    private final List<BankAccount> bankAccounts = new ArrayList<>();
+    BankAccountFactory bankAccountFactory;
 
-    public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance) {
-        var currentAccount = bankAccountFactory.createCurrentBankAccount(accountOwner, balance);
-        bankAccounts.add(currentAccount);
+    public BankAccountService(BankAccountFactory bankAccountFactory) {
+        this.bankAccountFactory = bankAccountFactory;
+    }
+
+    public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
+        BankAccount currentAccount = bankAccountFactory.createCurrentBankAccount(accountOwner, balance, currency);
+        this.bankAccounts.add(currentAccount);
 
         return currentAccount;
     }
 
-    public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance) {
-        var savingAccount = bankAccountFactory.createSavingBankAccount(accountOwner, balance);
-        bankAccounts.add(savingAccount);
+    public BankAccount createSavingBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
+        BankAccount savingAccount = bankAccountFactory.createSavingBankAccount(accountOwner, balance, currency);
+        this.bankAccounts.add(savingAccount);
 
         return savingAccount;
     }
 
-    public BankAccount createStudentBankAccount(AccountOwner accountOwner, double balance, String school) {
-        var studentAccount = bankAccountFactory.createStudentBankAccount(accountOwner, balance, school);
-        bankAccounts.add(studentAccount);
+    public BankAccount createStudentBankAccount(AccountOwner accountOwner, double balance, String school, Currency currency) {
+        BankAccount studentAccount = bankAccountFactory.createStudentBankAccount(accountOwner, balance, school, currency);
+        this.bankAccounts.add(studentAccount);
 
         return studentAccount;
     }
 
-    public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance) {
-        var businessAccount = bankAccountFactory.createBusinessBankAccount(accountOwner, balance);
-        bankAccounts.add(businessAccount);
+    public BankAccount createBusinessBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
+        BankAccount businessAccount = bankAccountFactory.createBusinessBankAccount(accountOwner, balance, currency);
+        this.bankAccounts.add(businessAccount);
 
         return businessAccount;
     }

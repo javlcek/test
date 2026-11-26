@@ -1,4 +1,11 @@
 package accounts.serialization;
 
-public record BankAccountSerialize(String accountNumber) {
+import currency.Currency;
+
+public class BankAccountSerialize {
+
+    public String accountNumber;
+
+    public Currency currency;
+
 }

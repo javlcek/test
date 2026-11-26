@@ -6,8 +6,7 @@ import java.util.List;
 
 public interface BankAccountSerializer {
 
-    String serialize(BankAccount bankAccount);
+    public String serializeAll(List<BankAccount> bankAccounts);
 
-    String serializeAll(List<BankAccount> bankAccounts);
-
+    public String serialize(BankAccount bankAccount);
 }

@@ -3,26 +3,48 @@ package accounts.serialization;
 import accounts.BankAccount;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class BankAccountJsonSerializer implements BankAccountSerializer {
 
-    private static final String ACCOUNT_TEMPLATE = """
-            {"accountNumber": "%s"}""";
+    BankAccountSerializeFactory bankAccountSerializeFactory;
 
-    private final BankAccountSerializeFactory bankAccountSerializeFactory = new BankAccountSerializeFactory();
-
-    @Override
-    public String serialize(BankAccount bankAccount) {
-        var serialized = bankAccountSerializeFactory.createBankAccountSerialize(bankAccount);
-
-        return ACCOUNT_TEMPLATE.formatted(serialized.accountNumber());
+    public BankAccountJsonSerializer(BankAccountSerializeFactory bankAccountSerializeFactory) {
+        this.bankAccountSerializeFactory = bankAccountSerializeFactory;
     }
 
-    @Override
     public String serializeAll(List<BankAccount> bankAccounts) {
-        return bankAccounts.stream()
-                .map(this::serialize)
-                .collect(Collectors.joining(",", "[", "]"));
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("[");
+
+        int i = 0;
+        for (BankAccount bankAccount : bankAccounts) {
+            builder.append(this.serialize(bankAccount));
+            i ++;
+
+            if (i != bankAccounts.size()) {
+                builder.append(",");
+            }
+        }
+        builder.append("]");
+
+        return builder.toString();
+    }
+
+    public String serialize(BankAccount bankAccount) {
+        BankAccountSerialize bankAccountSerialize =
+                bankAccountSerializeFactory.createBankAccountSerialize(bankAccount);
+
+        StringBuilder builder = new StringBuilder();
+
+        builder.append("{");
+        builder.append("\"accountNumber\": ");
+        builder.append("\"" + bankAccountSerialize.accountNumber + "\"");
+        builder.append(", ");
+        builder.append("\"currency\": ");
+        builder.append("\"" + bankAccountSerialize.currency + "\"");
+        builder.append("}");
+
+        return builder.toString();
     }
 }
