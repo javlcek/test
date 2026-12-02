@@ -1,6 +1,7 @@
 package accounts.statements;
 
 import accounts.BankAccount;
+import com.google.inject.Inject;
 import currency.Currency;
 import currency.ExchangeRateService;
 import person.AccountOwner;
@@ -14,11 +15,8 @@ public class AccountStatementService {
 
     private static final String LABEL_FORMAT = "%-18s%s";
 
+    @Inject
     ExchangeRateService exchangeRateService;
-
-    public AccountStatementService(ExchangeRateService exchangeRateService) {
-        this.exchangeRateService = exchangeRateService;
-    }
 
     public void printStatement(BankAccount bankAccount, Currency targetCurrency) {
         System.out.println();

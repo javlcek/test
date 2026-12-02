@@ -2,21 +2,21 @@ package accounts.services;
 
 import accounts.*;
 import accounts.factories.BankAccountFactory;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import currency.Currency;
 import person.AccountOwner;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class BankAccountService implements IBankAccountService {
 
     List<BankAccount> bankAccounts = new ArrayList<>();
 
+    @Inject
     BankAccountFactory bankAccountFactory;
-
-    public BankAccountService(BankAccountFactory bankAccountFactory) {
-        this.bankAccountFactory = bankAccountFactory;
-    }
 
     public BankAccount createCurrentBankAccount(AccountOwner accountOwner, double balance, Currency currency) {
         BankAccount currentAccount = bankAccountFactory.createCurrentBankAccount(accountOwner, balance, currency);
