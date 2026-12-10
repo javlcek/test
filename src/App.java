@@ -1,9 +1,12 @@
 import accounts.BankAccount;
 import accounts.InterestPoint;
 import accounts.StudentAccount;
+import accounts.interests.InterestService;
 import accounts.serialization.BankAccountSerializer;
 import accounts.services.IBankAccountService;
 import accounts.statements.AccountStatementService;
+import com.coreoz.wisp.Scheduler;
+import com.coreoz.wisp.schedule.Schedules;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 import currency.Currency;
@@ -12,6 +15,8 @@ import person.AccountOwner;
 import person.services.AccountOwnerService;
 import transfer.DepositTransferService;
 import transfer.WithdrawTransferService;
+
+import java.time.Duration;
 
 
 public class App {
@@ -56,6 +61,12 @@ public class App {
     @Inject
     @Named("statementCurrency")
     private Currency statementCurrency;
+
+    @Inject
+    private InterestService interestService;
+
+    @Inject
+    private Scheduler scheduler;
 
     public void run() {
 
@@ -126,6 +137,18 @@ public class App {
         printBalance(bankAccount);
 
         this.accountStatementService.printStatements(bankAccountService.getBankAccounts(), this.statementCurrency);
+
+        this.scheduler.schedule("Úročení spořících účtů", this.interestService,
+                Schedules.afterInitialDelay(Schedules.fixedDelaySchedule(Duration.ofMinutes(1)), Duration.ZERO));
+
+        while (true) {
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
     }
 
     private static void printBalance(BankAccount bankAccount) {

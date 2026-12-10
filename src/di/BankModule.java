@@ -7,6 +7,7 @@ import accounts.services.BankAccountService;
 import accounts.services.IBankAccountService;
 import accounts.services.decorators.BankAccountWithLoggerService;
 import accounts.services.decorators.BankAccountWithLoggerWithTimeService;
+import com.coreoz.wisp.Scheduler;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -28,6 +29,7 @@ public class BankModule extends AbstractModule {
         bind(BankAccountSerializer.class).annotatedWith(Names.named("xml")).to(BankAccountXmlSerializer.class);
         bind(ExchangeRateService.class).to(FixedExchangeRateService.class);
         bind(Currency.class).annotatedWith(Names.named("statementCurrency")).toInstance(Currency.EUR);
+        bind(Scheduler.class).toInstance(new Scheduler());
     }
 
     @Provides
